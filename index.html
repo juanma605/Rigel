@@ -515,27 +515,27 @@ footer p+p{margin-top:10px}
   <div class="offer-left">
     <div class="offer-head">
       <h2 data-reveal>Todo junto,<br>un solo pago</h2>
-      <p data-reveal style="--d:1">Ocho herramientas que se arman en una sola compra, para decidir con el porcentaje en la mano.</p>
+      <p data-reveal style="--d:1">Ocho capítulos en un solo PDF: las reglas, los números y la planilla para decidir con el porcentaje en la mano.</p>
     </div>
     <div class="offer-buy">
       <div class="was" data-reveal>Por separado: <s>$57.000</s></div>
-      <div class="price" data-reveal id="price">$25.000</div>
-      <div class="totalline" id="totalline" aria-live="polite">Paquete completo, pago único</div>
-      <a class="btn" id="buy" href="#comprar">Quiero el paquete completo</a>
+      <div class="price" data-reveal id="price">$37.000</div>
+      <div class="totalline" id="totalline" aria-live="polite">Un solo PDF, pago único</div>
+      <a class="btn" id="buy" href="#comprar">Quiero el PDF completo</a>
       <p id="paynote" aria-live="polite"></p>
       <p class="note">Te lo enviamos apenas confirmamos el pago. Solo para mayores de 18 años.</p>
     </div>
   </div>
   <div class="stack">
-    <div class="item" style="--d:0"><div><h3>La guía completa</h3><p>Cartas buenas, posibilidades de ganar y probabilidades del bote, de la A a la Z.</p></div><div class="val">$12.000</div></div>
-    <div class="item" style="--d:1"><div><h3>Manos iniciales</h3><p>Cómo rinde cada mano de salida y cuándo conviene entrar.</p></div><div class="val">$8.000</div></div>
-    <div class="item" style="--d:2"><div><h3>Rangos por posición</h3><p>Qué manos abrir desde cada asiento de la mesa.</p></div><div class="val">$8.000</div></div>
-    <div class="item" style="--d:3"><div><h3>Hoja de consulta rápida</h3><p>Una página para imprimir o tener abierta al lado de la mesa.</p></div><div class="val">$5.000</div></div>
-    <div class="item" style="--d:4"><div><h3>Ejercicios de decisión</h3><p>Situaciones reales para practicar, con la respuesta al final.</p></div><div class="val">$6.000</div></div>
-    <div class="item" style="--d:5"><div><h3>Guía para cuidar tu plata</h3><p>Cuánto llevar a cada mesa y cuándo pararte.</p></div><div class="val">$6.000</div></div>
-    <div class="item" style="--d:6"><div><h3>Planilla de seguimiento</h3><p>Anotá tus sesiones y descubrí qué manos te hacen ganar y cuáles perder.</p></div><div class="val">$5.000</div></div>
-    <div class="item" style="--d:7"><div><h3>Guía «Cómo jugar»</h3><p>Lo básico del juego para abrir las tablas y entender cada estrategia: apuestas, botes laterales y cómo leer las matrices.</p></div><div class="val">$7.000</div></div>
-    <div class="item sum" style="--d:8"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$57.000</s> $25.000</div></div>
+    <div class="item" style="--d:0"><div><h3>Cómo se juega</h3><p>Las reglas de punta a punta: apuestas, jugadas, desempates y el idioma de la mesa.</p></div><div class="val">$7.000</div></div>
+    <div class="item" style="--d:1"><div><h3>La guía completa</h3><p>Cartas buenas, posibilidades de ganar y probabilidades del bote, de la A a la Z.</p></div><div class="val">$12.000</div></div>
+    <div class="item" style="--d:2"><div><h3>Manos iniciales</h3><p>Cómo rinde cada mano de salida y cuándo conviene entrar.</p></div><div class="val">$8.000</div></div>
+    <div class="item" style="--d:3"><div><h3>Rangos por posición</h3><p>Qué manos abrir desde cada asiento de la mesa.</p></div><div class="val">$8.000</div></div>
+    <div class="item" style="--d:4"><div><h3>Hoja de consulta rápida</h3><p>Una página para imprimir o tener abierta al lado de la mesa.</p></div><div class="val">$5.000</div></div>
+    <div class="item" style="--d:5"><div><h3>Ejercicios de decisión</h3><p>Situaciones reales para practicar, con la respuesta al final.</p></div><div class="val">$6.000</div></div>
+    <div class="item" style="--d:6"><div><h3>Guía para cuidar tu plata</h3><p>Cuánto llevar a cada mesa y cuándo pararte.</p></div><div class="val">$6.000</div></div>
+    <div class="item" style="--d:7"><div><h3>Planilla de seguimiento</h3><p>Hojas para imprimir: anotá tus sesiones y descubrí qué manos te hacen ganar y cuáles perder.</p></div><div class="val">$5.000</div></div>
+    <div class="item sum" style="--d:8"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$57.000</s> $37.000</div></div>
   </div>
 </section>
 </main>
@@ -704,7 +704,7 @@ footer p+p{margin-top:10px}
   var buy = $('buy');
   buy.href = IG_USER ? 'https://ig.me/m/' + IG_USER : '#comprar';
   function pedido(){
-    return 'Hola! Quiero el paquete completo ($25.000).';
+    return 'Hola! Quiero el PDF completo de Tablas de póker ($37.000).';
   }
   buy.addEventListener('click', function(e){
     if(!IG_USER){
