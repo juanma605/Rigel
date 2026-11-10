@@ -263,12 +263,6 @@ input[type=number]{width:100%;min-height:56px;padding:0 16px;border:0;border-rad
 .price small{font:500 var(--step-lead)/1 "Red Hat Text",sans-serif;letter-spacing:0;margin-left:10px}
 .totalline{font-size:var(--step-body);color:#cfc9ba;min-height:1.5em}
 .offer .btn{align-self:flex-start;min-height:64px;padding:0 40px;font-size:1.25rem}
-.bump{display:flex;gap:16px;align-items:flex-start;background:var(--bone);color:var(--ink);padding:20px 22px;cursor:pointer;transition:transform .25s var(--ease)}
-.bump:hover{transform:translateY(-2px)}
-.bump input{width:28px;height:28px;flex:none;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
-.bump b{font-size:var(--step-lead);line-height:1.2;display:block}
-.bump span{display:block;font-size:1rem;line-height:1.4;margin-top:6px}
-.bump:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
 #paynote{font-weight:700;color:var(--yellow);min-height:1.5em;margin:0}
 .offer .note{font-size:var(--step-small);color:#cfc9ba;max-width:44ch}
 .stack{grid-column:7/span 6;display:flex;flex-direction:column;gap:10px}
@@ -521,20 +515,12 @@ footer p+p{margin-top:10px}
   <div class="offer-left">
     <div class="offer-head">
       <h2 data-reveal>Todo junto,<br>un solo pago</h2>
-      <p data-reveal style="--d:1">Seis herramientas que se arman en una sola compra, para decidir con el porcentaje en la mano.</p>
+      <p data-reveal style="--d:1">Ocho herramientas que se arman en una sola compra, para decidir con el porcentaje en la mano.</p>
     </div>
     <div class="offer-buy">
-      <div class="was" data-reveal>Por separado: <s>$45.000</s></div>
+      <div class="was" data-reveal>Por separado: <s>$57.000</s></div>
       <div class="price" data-reveal id="price">$25.000</div>
       <div class="totalline" id="totalline" aria-live="polite">Paquete completo, pago único</div>
-      <label class="bump">
-        <input type="checkbox" id="bump">
-        <div><b>Sumá la planilla de seguimiento por $5.000 más</b><span>Anotá tus sesiones y descubrí qué manos te hacen ganar y cuáles perder.</span></div>
-      </label>
-      <label class="bump">
-        <input type="checkbox" id="bump2">
-        <div><b>Sumá la guía «Cómo jugar» por $7.000 más</b><span>Lo básico del juego para abrir las tablas y entender cada estrategia: apuestas, botes laterales y cómo leer las matrices.</span></div>
-      </label>
       <a class="btn" id="buy" href="#comprar">Quiero el paquete completo</a>
       <p id="paynote" aria-live="polite"></p>
       <p class="note">Te lo enviamos apenas confirmamos el pago. Solo para mayores de 18 años.</p>
@@ -547,7 +533,9 @@ footer p+p{margin-top:10px}
     <div class="item" style="--d:3"><div><h3>Hoja de consulta rápida</h3><p>Una página para imprimir o tener abierta al lado de la mesa.</p></div><div class="val">$5.000</div></div>
     <div class="item" style="--d:4"><div><h3>Ejercicios de decisión</h3><p>Situaciones reales para practicar, con la respuesta al final.</p></div><div class="val">$6.000</div></div>
     <div class="item" style="--d:5"><div><h3>Guía para cuidar tu plata</h3><p>Cuánto llevar a cada mesa y cuándo pararte.</p></div><div class="val">$6.000</div></div>
-    <div class="item sum" style="--d:6"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$45.000</s> $25.000</div></div>
+    <div class="item" style="--d:6"><div><h3>Planilla de seguimiento</h3><p>Anotá tus sesiones y descubrí qué manos te hacen ganar y cuáles perder.</p></div><div class="val">$5.000</div></div>
+    <div class="item" style="--d:7"><div><h3>Guía «Cómo jugar»</h3><p>Lo básico del juego para abrir las tablas y entender cada estrategia: apuestas, botes laterales y cómo leer las matrices.</p></div><div class="val">$7.000</div></div>
+    <div class="item sum" style="--d:8"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$57.000</s> $25.000</div></div>
   </div>
 </section>
 </main>
@@ -713,29 +701,11 @@ footer p+p{margin-top:10px}
 
   /* compra: poné acá el usuario de Instagram (sin @) para recibir los pedidos por mensaje directo */
   var IG_USER = 'poker.exacto';
-  var buy = $('buy'), bump = $('bump'), bump2 = $('bump2');
-  function money(n){ return '$'+n.toLocaleString('es-AR'); }
-  function extras(){
-    var e = [];
-    if(bump.checked) e.push({n:'planilla de seguimiento', p:5000});
-    if(bump2.checked) e.push({n:'guía Cómo jugar', p:7000});
-    return e;
-  }
-  function total(){
-    var e = extras(), t = 25000;
-    e.forEach(function(x){ t += x.p; });
-    $('price').textContent = money(t);
-    $('totalline').textContent = e.length
-      ? 'Paquete completo $25.000' + e.map(function(x){ return ' + ' + x.n + ' ' + money(x.p); }).join('')
-      : 'Paquete completo, pago único';
-    buy.href = IG_USER ? 'https://ig.me/m/' + IG_USER : '#comprar';
-  }
+  var buy = $('buy');
+  buy.href = IG_USER ? 'https://ig.me/m/' + IG_USER : '#comprar';
   function pedido(){
-    var e = extras(), t = 25000;
-    e.forEach(function(x){ t += x.p; });
-    return 'Hola! Quiero el paquete completo' + (e.length ? ' con ' + e.map(function(x){ return 'la ' + x.n; }).join(' y ') : '') + ' (' + money(t) + ').';
+    return 'Hola! Quiero el paquete completo ($25.000).';
   }
-  bump.addEventListener('change', total); bump2.addEventListener('change', total); total();
   buy.addEventListener('click', function(e){
     if(!IG_USER){
       e.preventDefault(); $('paynote').textContent = 'Todavía no hay una cuenta de Instagram conectada.';
