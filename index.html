@@ -5,17 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rigel – Tablas de póker</title>
 <meta name="description" content="PDF de tablas de probabilidades para jugar Texas Hold'em de dinero real en línea con números, no a ojo.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Rigel">
-<meta property="og:title" content="Rigel · Decidí con números, no con ganas">
-<meta property="og:description" content="Tablas de poker en PDF para decidir si te conviene pagar. +18 · No garantiza ganancias.">
-<meta property="og:url" content="https://juanma605.github.io/Rigel/">
-<meta property="og:image" content="https://juanma605.github.io/Rigel/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rigel: Decidí con números, no con ganas. Un A de picas y un K de corazones.">
-<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,27 +97,6 @@ svg{display:block}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
 .js [data-reveal].in{opacity:1;transform:none}
 
-
-/* ---------- deal scene (scroll-driven card) ---------- */
-.deal{height:380svh;position:relative;background:var(--felt);color:var(--bone)}
-.deal-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,28px);align-items:center;padding:0 var(--m);perspective:1400px}
-.deal-copy{grid-column:1/span 5;display:flex;flex-direction:column;gap:24px}
-.deal-copy h2{font-size:clamp(2.5rem,5.2vw,5.5rem)}
-.deal-copy p{font-size:var(--step-lead);line-height:1.35;max-width:26ch}
-.deal-card{grid-column:7/span 6;display:grid;place-items:center;height:100svh}
-.spin{position:relative;height:min(64svh,78vw*1.4);aspect-ratio:5/7;transform-style:preserve-3d;will-change:transform}
-.spin .pcard{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:clamp(10px,1.6vw,22px)}
-.spin .pcard .c{font-size:calc(min(64svh,78vw*1.4)*.1)}
-.spin .pcard .c svg{width:calc(min(64svh,78vw*1.4)*.08);height:calc(min(64svh,78vw*1.4)*.08)}
-.spin .back{transform:rotateY(180deg)}
-@media(max-width:820px){
-  .deal-stage{grid-template-rows:auto 1fr;align-items:start;padding-top:84px}
-  .deal-copy{grid-column:1/-1}
-  .deal-copy p{display:none}
-  .deal-card{grid-column:1/-1;height:auto;align-self:stretch}
-  .spin{height:min(50svh,62vw*1.4)}
-}
-@media(prefers-reduced-motion:reduce){.deal{height:auto}.deal-stage{position:static;min-height:100svh}}
 
 /* ---------- showcase ---------- */
 .showcase{min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,28px);align-items:center}
@@ -345,22 +313,6 @@ footer p+p{margin-top:10px}
 </header>
 
 <main>
-<!-- ============ ESCENA: LA CARTA ============ -->
-<section class="deal" id="mano" aria-label="Una mano, un número">
-  <div class="deal-stage">
-    <div class="deal-copy">
-      <h2>Una mano,<br>un número</h2>
-      <p>Cada decisión tiene un porcentaje detrás. El PDF te lo deja a mano.</p>
-    </div>
-    <div class="deal-card" aria-hidden="true">
-      <div class="spin" id="spin">
-        <div class="pcard" data-card="A s"></div>
-        <div class="pcard back"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ QUÉ TRAE ============ -->
 <section class="chapter f-bone showcase" id="contenido">
   <div class="sc-list" data-reveal>
@@ -515,10 +467,10 @@ footer p+p{margin-top:10px}
   <div class="offer-left">
     <div class="offer-head">
       <h2 data-reveal>Todo junto,<br>un solo pago</h2>
-      <p data-reveal style="--d:1">Ocho herramientas que se arman en una sola compra, para decidir con el porcentaje en la mano.</p>
+      <p data-reveal style="--d:1">Seis herramientas que se arman en una sola compra, para decidir con el porcentaje en la mano.</p>
     </div>
     <div class="offer-buy">
-      <div class="was" data-reveal>Por separado: <s>$57.000</s></div>
+      <div class="was" data-reveal>Por separado: <s>$45.000</s></div>
       <div class="price" data-reveal id="price">$25.000</div>
       <div class="totalline" id="totalline" aria-live="polite">Paquete completo, pago único</div>
       <a class="btn" id="buy" href="#comprar">Quiero el paquete completo</a>
@@ -533,9 +485,7 @@ footer p+p{margin-top:10px}
     <div class="item" style="--d:3"><div><h3>Hoja de consulta rápida</h3><p>Una página para imprimir o tener abierta al lado de la mesa.</p></div><div class="val">$5.000</div></div>
     <div class="item" style="--d:4"><div><h3>Ejercicios de decisión</h3><p>Situaciones reales para practicar, con la respuesta al final.</p></div><div class="val">$6.000</div></div>
     <div class="item" style="--d:5"><div><h3>Guía para cuidar tu plata</h3><p>Cuánto llevar a cada mesa y cuándo pararte.</p></div><div class="val">$6.000</div></div>
-    <div class="item" style="--d:6"><div><h3>Planilla de seguimiento</h3><p>Anotá tus sesiones y descubrí qué manos te hacen ganar y cuáles perder.</p></div><div class="val">$5.000</div></div>
-    <div class="item" style="--d:7"><div><h3>Guía «Cómo jugar»</h3><p>Lo básico del juego para abrir las tablas y entender cada estrategia: apuestas, botes laterales y cómo leer las matrices.</p></div><div class="val">$7.000</div></div>
-    <div class="item sum" style="--d:8"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$57.000</s> $25.000</div></div>
+    <div class="item sum" style="--d:6"><div><h3>Todo junto, hoy</h3><p>Pago único, sin suscripción.</p></div><div class="val"><s>$45.000</s> $25.000</div></div>
   </div>
 </section>
 </main>
@@ -578,26 +528,7 @@ footer p+p{margin-top:10px}
 
   /* parallax floats */
   var floats = [].slice.call(document.querySelectorAll('.float[data-speed]'));
-  var deal = document.getElementById('mano'), spin = document.getElementById('spin');
-  function ease(t){ return t*t*(3-2*t); }
-  var dealCell = document.querySelector('.deal-card'), dealCopy = document.querySelector('.deal-copy');
-  function dealTick(){
-    var r = deal.getBoundingClientRect(), span = r.height - innerHeight;
-    var p = Math.max(0, Math.min(1, -r.top / span));
-    var baseH = spin.offsetHeight, baseW = baseH*5/7;
-    var max = Math.min(innerHeight*.94/baseH, innerWidth*.94/baseW);
-    var c = dealCell.getBoundingClientRect();
-    var dxMax = innerWidth/2 - (c.left + c.width/2), dyMax = innerHeight/2 - (c.top + c.height/2);
-    var min = .12, k, scale, rot, lift = 0;
-    if(p < .5){ k = ease(p/.5); scale = min + (max-min)*k; rot = 360*k; }
-    else if(p <= .58){ k = 1; scale = max; rot = 360; }
-    else { var f = ease((p-.58)/.42); k = 1 - f; scale = min + (max-min)*k; rot = 360 + 120*f; lift = -.3*innerHeight*f*(1-k*0); }
-    var t = Math.max(0, Math.min(1, (scale/max - .5)/.35));
-    dealCopy.style.opacity = (1 - t).toFixed(2);
-    spin.style.transform = 'translate3d('+(dxMax*k).toFixed(1)+'px,'+(dyMax*k + lift).toFixed(1)+'px,0) scale('+scale.toFixed(3)+') rotateY('+rot.toFixed(1)+'deg)';
-  }
   function tick(){
-    dealTick();
     var h = innerHeight;
     floats.forEach(function(el){
       var host = el.parentElement.getBoundingClientRect();
@@ -700,12 +631,10 @@ footer p+p{margin-top:10px}
   calc();
 
   /* compra: poné acá el usuario de Instagram (sin @) para recibir los pedidos por mensaje directo */
-  var IG_USER = 'poker.exacto';
+  var IG_USER = '';
   var buy = $('buy');
   buy.href = IG_USER ? 'https://ig.me/m/' + IG_USER : '#comprar';
-  function pedido(){
-    return 'Hola! Quiero el paquete completo ($25.000).';
-  }
+  function pedido(){ return 'Hola! Quiero el paquete completo ($25.000).'; }
   buy.addEventListener('click', function(e){
     if(!IG_USER){
       e.preventDefault(); $('paynote').textContent = 'Todavía no hay una cuenta de Instagram conectada.';
